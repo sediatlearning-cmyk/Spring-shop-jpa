@@ -1,1 +1,1 @@
-# SpringEx1
+# Spring-shop-jpa
