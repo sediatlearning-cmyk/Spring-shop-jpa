@@ -1,0 +1,21 @@
+package fr.fms.spring_shop_jpa.repositories;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import fr.fms.spring_shop_jpa.entities.Article;
+
+public interface IArticleRepository extends JpaRepository<Article, Long> {
+    List<Article> findByBrand(String brand);
+    List<Article> findByBrandContains(String brand);
+    List<Article> findByBrandAndPrice(String brand, double price);
+
+    @Query("select A from Article A where A.brand like %:x% and A.price <= :y")
+    List<Article> searchArticles(@Param("x") String brand, @Param("y") double price);
+    Article findById(long id);
+    Article findByName(String name);
+    List <Article> findAll();
+}
