@@ -14,6 +14,8 @@ import lombok.extern.slf4j.Slf4j;
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
 
+	private static final String SAMSUNG = "Samsung";
+
 	private final IArticleRepository articleRepository;
 	private final ICategoryRepository categoryRepository;
 
@@ -28,33 +30,42 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		Category smartphone = categoryRepository.save(new Category(null, "Smartphone", null));
-		Category tablet = categoryRepository.save(new Category(null, "Tablette", null));
-		Category computer = categoryRepository.save(new Category(null, "computer", null));
+		/*Category smartphone = categoryRepository.save(new Category(null, "Smartphone", null));*/
+		/*Category tablet = categoryRepository.save(new Category(null, "Tablette", null));
+		Category computer = categoryRepository.save(new Category(null, "computer", null));*/
 
-		articleRepository.save(new Article(null, "GalaxyS42", "Samsung", 1000.0, smartphone));
+		/*articleRepository.save(new Article(null, "S9", SAMSUNG, 250.0, smartphone));
+		articleRepository.save(new Article(null, "S8", SAMSUNG, 250.0, smartphone));*/
+		/*articleRepository.save(new Article(null, "GalaxyS42", SAMSUNG, 1000.0, smartphone));
 		articleRepository.save(new Article(null, "Iphone 28,5 Perfect Pro Max Super", "Apple", 2000.0, smartphone));
-		articleRepository.save(new Article(null, "SpaceTab", "Samsung", 100.0, tablet));
+		articleRepository.save(new Article(null, "SpaceTab", SAMSUNG, 100.0, tablet));
 		articleRepository.save(new Article(null, "ePad", "Apple", 99.9, tablet));
 		articleRepository.save(new Article(null, "R510", "Asus", 2000.0, computer));
-		articleRepository.save(new Article(null, "F2200X", "MSI", 1000.0, computer));
+		articleRepository.save(new Article(null, "F2200X", "MSI", 1000.0, computer));*/
 
-
-
-		/*categoryRepository.save(new Category(null, "Smartphone"));
-		articleRepository.save(new Article(null, "S9", "Samsung", 250.0));
-		articleRepository.save(new Article(null, "S8", "Samsung", 250.0));
-
-		for (Article article : articleRepository.findByBrand("Samsung")) {
-			log.info(article.toString());
-		}
-
-		for (Article article : articleRepository.findByBrandAndPrice("Samsung", 250.0)) {
-			log.info(article.toString());
-		}
-
-		for (Article article : articleRepository.searchArticles("sung", 300.0)) {
+		/*for (Article article : articleRepository.findByBrand(SAMSUNG)) {
 			log.info(article.toString());
 		}*/
+
+		/*for (Article article : articleRepository.findByBrandAndPrice(SAMSUNG, 100.0)) {
+			log.info(article.toString());
+		}*/
+
+		/*for (Article article : articleRepository.searchArticles("sung", 300.0)) {
+			log.info(article.toString());
+		}*/
+
+		/*for (Article article : articleRepository.findAll()) {
+			log.info(article.toString());
+		}*/
+
+		/*log.info(articleRepository.findById(1L).toString());*/
+
+		/*log.info(articleRepository.findByName("GalaxyS42").toString());*/
+
+		for (Article article : articleRepository.findByBrandAndDescriptionContaining(SAMSUNG, "espace")) {
+			log.info(article.toString());
+		}
+
 	}
 }
