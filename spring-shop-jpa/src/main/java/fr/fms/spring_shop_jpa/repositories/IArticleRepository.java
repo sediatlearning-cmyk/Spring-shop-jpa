@@ -10,12 +10,21 @@ import fr.fms.spring_shop_jpa.entities.Article;
 
 public interface IArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByBrand(String brand);
+
     List<Article> findByBrandContains(String brand);
+
     List<Article> findByBrandAndPrice(String brand, double price);
+
+    List<Article> findByCategory_Id(Long id);
 
     @Query("select A from Article A where A.brand like %:x% and A.price <= :y")
     List<Article> searchArticles(@Param("x") String brand, @Param("y") double price);
+
     Article findById(long id);
+
     Article findByName(String name);
+
     List <Article> findAll();
+
+    List<Article> findByBrandAndDescriptionContaining(String brand, String description);
 }
