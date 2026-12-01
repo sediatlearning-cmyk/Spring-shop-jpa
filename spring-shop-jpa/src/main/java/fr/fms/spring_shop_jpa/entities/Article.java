@@ -20,6 +20,7 @@ public class Article {
 
     private String name;
     private String brand;
+    private String description;
     private double price;
 
     @ManyToOne
