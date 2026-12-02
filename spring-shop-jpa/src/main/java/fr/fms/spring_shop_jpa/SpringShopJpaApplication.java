@@ -37,25 +37,25 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		Scanner scanner = new Scanner(System.in);
 		int choice = 0;
 
-		log.info("Welcome to our item management application! ");
-		log.info("Really looking forward to the web layer, because...");
-		log.info("-------------------------------------------------------");
-		log.info("1.Display all articles without pagination");
-		log.info("2.Display all articles with pagination");
-		log.info("*******************************************************");
-		log.info("3.Create a new article");
-		log.info("4.Display an article");
-		log.info("5.Update an article");
-		log.info("6.Delete an article");
-		log.info("*******************************************************");
-		log.info("7.Create a new category");
-		log.info("8.Display a category");
-		log.info("9.Update a category");
-		log.info("10.Delete a category");
-		log.info("11.Display all articles of a category");
-		log.info("*******************************************************");
-		log.info("12.Exit the application");
-		log.info("*******************************************************");
+		System.out.println("Welcome to our item management application! ");
+		System.out.println("Really looking forward to the web layer, because...");
+		System.out.println("-------------------------------------------------------");
+		System.out.println("1.Display all articles without pagination");
+		System.out.println("2.Display all articles with pagination");
+		System.out.println("*******************************************************");
+		System.out.println("3.Create a new article");
+		System.out.println("4.Display an article");
+		System.out.println("5.Update an article");
+		System.out.println("6.Delete an article");
+		System.out.println("*******************************************************");
+		System.out.println("7.Create a new category");
+		System.out.println("8.Display a category");
+		System.out.println("9.Update a category");
+		System.out.println("10.Delete a category");
+		System.out.println("11.Display all articles of a category");
+		System.out.println("*******************************************************");
+		System.out.println("12.Exit the application");
+		System.out.println("*******************************************************");
 
 		do {
 			log.info("Please enter your choice: ");
@@ -64,14 +64,14 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		double articlePrice;
 		switch (choice) {
 			case 1:
-				log.info("Sans pagination");
+				System.out.println("Sans pagination");
 				break;
 			case 2:
-				log.info("Avec pagination");
+				System.out.println("Avec pagination");
 				break;
 			case 3:
-				log.info("Create a new article");
-				log.info("-------------------------------------------------------");
+				System.out.println("Create a new article");
+				System.out.println("-------------------------------------------------------");
 
 				log.info("Please enter the article name: ");
 				String articleName = scanner.nextLine();
@@ -97,31 +97,39 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 				break;
 			case 4:
-				log.info("Display an article");
+				System.out.println("Display an article");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 5:
-				log.info("Update an article");
+				System.out.println("Update an article");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 6:
-				log.info("Delete an article");
+				System.out.println("Delete an article");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 7:
-				log.info("Create a new category");
+				System.out.println("Create a new category");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 8:
-				log.info("Display a category");
+				System.out.println("Display a category");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 9:
-				log.info("Update a category");
+				System.out.println("Update a category");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 10:
-				log.info("Delete a category");
+				System.out.println("Delete a category");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 11:
-				log.info("Display all articles of a category");
+				System.out.println("Display all articles of a category");
+				System.out.println("-------------------------------------------------------");
 				break;
 			case 12:
-				log.info("Exiting the application...");
+				System.out.println("Exiting the application...");
 				break;
 			default:
 				log.info("Invalid choice. Please try again.");
