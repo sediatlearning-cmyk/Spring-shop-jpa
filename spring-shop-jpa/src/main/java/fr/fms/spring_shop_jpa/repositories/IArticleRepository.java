@@ -27,4 +27,7 @@ public interface IArticleRepository extends JpaRepository<Article, Long> {
     List <Article> findAll();
 
     List<Article> findByBrandAndDescriptionContaining(String brand, String description);
+
+	void deleteById(Long id);
+
 }

@@ -63,9 +63,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 		/*log.info(articleRepository.findByName("GalaxyS42").toString());*/
 
-		for (Article article : articleRepository.findByBrandAndDescriptionContaining(SAMSUNG, "espace")) {
-			log.info(article.toString());
-		}
+		// for (Article article : articleRepository.findByBrandAndDescriptionContaining(SAMSUNG, "espace")) {
+		// 	log.info(article.toString());
+		// }
+
+		articleRepository.deleteById(8L);
 
 	}
 }
