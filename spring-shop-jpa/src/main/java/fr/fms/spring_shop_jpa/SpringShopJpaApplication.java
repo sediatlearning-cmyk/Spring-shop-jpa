@@ -1,5 +1,6 @@
 package fr.fms.spring_shop_jpa;
 
+import java.text.DecimalFormat;
 import java.util.*;
 
 import org.springframework.boot.CommandLineRunner;
@@ -70,6 +71,30 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				break;
 			case 3:
 				System.out.println("Create a new article");
+				System.out.println("-------------------------------------------------------");
+
+				System.out.print("Please enter the article name: ");
+				String articleName = scanner.nextLine();
+
+				System.out.print("Please enter the article brand: ");
+				String articleBrand = scanner.nextLine();
+
+				System.out.print("Please enter the article description: ");
+				String articleDescription = scanner.nextLine();
+
+				do {
+					System.out.print("Please enter the article price: (example: 99.99) ");
+					articlePrice = Double.parseDouble(scanner.nextLine());
+					DecimalFormat df = new DecimalFormat("0.00");
+					df.format(articlePrice);
+				} while (articlePrice < 0);
+
+				System.out.print("Please enter the article category: ");
+				String articleCategory = scanner.nextLine();
+
+				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
+						new Category(null, articleCategory, null)));
+
 				break;
 			case 4:
 				System.out.println("Display an article");
