@@ -33,8 +33,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
-		System.out.println(
-		"Welcome to our item management application! Really looking forward to the web layer, because...");
+		System.out.println("Welcome to our item management application! ");
+		System.out.println("Really looking forward to the web layer, because...");
+		System.out.println("----------------------------------------------------");
 		System.out.println("1.Display all articles without pagination");
 		System.out.println("1.Display all articles with pagination");
 		System.out.println("*******************************************************");
