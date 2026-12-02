@@ -100,7 +100,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// articleRepository.save(articleToUpdate);
 
 		List<Article> articles = articleRepository.findAll();
-		articles.sort((Article a1, Article a2) -> a1.getId().compareTo(a2.getId()));
+		articles.sort((Article a1, Article a2) -> a2.getId().compareTo(a1.getId()));
 		log.info(articles.toString());
 
 	}
