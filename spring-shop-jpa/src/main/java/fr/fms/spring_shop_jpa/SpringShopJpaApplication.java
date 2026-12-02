@@ -34,6 +34,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 		Scanner scanner = new Scanner(System.in);
+		int choice = 0;
 
 		System.out.println("Welcome to our item management application! ");
 		System.out.println("Really looking forward to the web layer, because...");
@@ -55,10 +56,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		System.out.println("12.Exit the application");
 		System.out.println("*******************************************************");
 
-		System.out.print("Please enter your choice: ");
-		int choice = Integer.parseInt(scanner.nextLine());
+		do {
+			System.out.print("Please enter your choice: ");
+			choice = Integer.parseInt(scanner.nextLine());
+		} while (choice < 1 || choice > 12);
 
-		
 		// Creation des catégories et des articles
 		// Category smartphone = categoryRepository.save(new Category(null,
 		// "Smartphone", null));
@@ -141,16 +143,19 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// log.info(article.toString());
 		// }
 
-		// Trouver les articles dont la marque est "Samsung" et dont le prix est compris entre 0 et 120
-		// List<Article> articles = articleRepository.findByBrandAndPriceBetween(SAMSUNG, 0.0, 120.0);
+		// Trouver les articles dont la marque est "Samsung" et dont le prix est compris
+		// entre 0 et 120
+		// List<Article> articles =
+		// articleRepository.findByBrandAndPriceBetween(SAMSUNG, 0.0, 120.0);
 		// for (Article article : articles) {
 		// log.info(article.toString());
 		// }
 
 		// Trouver les articles dont le nom ou la description contient "Max"
-		// List<Article> articles = articleRepository.findByNameContainingOrDescriptionContaining("Max");
+		// List<Article> articles =
+		// articleRepository.findByNameContainingOrDescriptionContaining("Max");
 		// for (Article article : articles) {
-		// 	log.info(article.toString());
+		// log.info(article.toString());
 		// }
 	}
 }
