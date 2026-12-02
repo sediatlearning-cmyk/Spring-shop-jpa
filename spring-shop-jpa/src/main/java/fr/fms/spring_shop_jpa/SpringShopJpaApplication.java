@@ -61,6 +61,46 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			choice = Integer.parseInt(scanner.nextLine());
 		} while (choice < 1 || choice > 12);
 
+		switch (choice) {
+			case 1:
+				System.out.println("Sans pagination");
+				break;
+			case 2:
+				System.out.println("Avec pagination");
+				break;
+			case 3:
+				System.out.println("Create a new article");
+				break;
+			case 4:
+				System.out.println("Display an article");
+				break;
+			case 5:
+				System.out.println("Update an article");
+				break;
+			case 6:
+				System.out.println("Delete an article");
+				break;
+			case 7:
+				System.out.println("Create a new category");
+				break;
+			case 8:
+				System.out.println("Display a category");
+				break;
+			case 9:
+				System.out.println("Update a category");
+				break;
+			case 10:
+				System.out.println("Delete a category");
+				break;
+			case 11:
+				System.out.println("Display all articles of a category");
+				break;
+			case 12:
+				System.out.println("Exiting the application...");
+				break;
+			default:
+				System.out.println("Invalid choice. Please try again.");
+		}
 		// Creation des catégories et des articles
 		// Category smartphone = categoryRepository.save(new Category(null,
 		// "Smartphone", null));
