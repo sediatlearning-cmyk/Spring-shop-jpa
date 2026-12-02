@@ -109,7 +109,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// }
 
 		// Trouver les articles dont le nom contient "galaxy" (insensible à la casse)
-		List<Article> articles = articleRepository.findByNameContainingIgnoreCase();
+		List<Article> articles = articleRepository.findByNameContainingIgnoreCase("galaxy");
 		for (Article article : articles) {
 			log.info(article.toString());
 		}

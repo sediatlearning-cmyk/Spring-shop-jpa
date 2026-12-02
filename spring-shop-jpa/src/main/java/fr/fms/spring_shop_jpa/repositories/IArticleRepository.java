@@ -32,6 +32,6 @@ public interface IArticleRepository extends JpaRepository<Article, Long> {
 
     List<Article> findByPriceBetween(@Param("min") double min, @Param("max") double max);
 
-    List<Article> findByNameContainingIgnoreCase();
+    List<Article> findByNameContainingIgnoreCase(@Param("name") String name);
 
 }
