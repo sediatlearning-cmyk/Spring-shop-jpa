@@ -30,4 +30,6 @@ public interface IArticleRepository extends JpaRepository<Article, Long> {
 
 	void deleteById(Long id);
 
+    List<Article> findByPriceBetween(@Param("min") double min, @Param("max") double max);
+
 }

@@ -99,9 +99,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// articleToUpdate.setName("Galaxy S9");
 		// articleRepository.save(articleToUpdate);
 
-		List<Article> articles = articleRepository.findAll();
-		articles.sort((Article a1, Article a2) -> a2.getId().compareTo(a1.getId()));
-		log.info(articles.toString());
+		// List<Article> articles = articleRepository.findAll();
+		// articles.sort((Article a1, Article a2) -> a2.getId().compareTo(a1.getId()));
+		// log.info(articles.toString());
 
+		List<Article> articles = articleRepository.findByPriceBetween(0.0, 120.0);
+		for (Article article : articles) {
+			log.info(article.toString());
+		}
 	}
 }
