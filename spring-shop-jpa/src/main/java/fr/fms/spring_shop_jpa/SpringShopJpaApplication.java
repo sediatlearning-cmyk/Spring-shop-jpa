@@ -67,7 +67,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// 	log.info(article.toString());
 		// }
 
-		articleRepository.deleteById(8L);
+		// articleRepository.deleteById(8L);
 
+		Article articleToUpdate = articleRepository.findById(7L);
+		articleToUpdate.setName("Galaxy S9");
+		articleRepository.save(articleToUpdate);
 	}
 }
