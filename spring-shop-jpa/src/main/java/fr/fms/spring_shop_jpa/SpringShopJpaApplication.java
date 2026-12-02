@@ -33,6 +33,26 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
+		System.out.println(
+		"Welcome to our item management application! Really looking forward to the web layer, because...");
+		System.out.println("1.Display all articles without pagination");
+		System.out.println("1.Display all articles with pagination");
+		System.out.println("*******************************************************");
+		System.out.println("3.Create a new article");
+		System.out.println("4.Display an article");
+		System.out.println("5.Update an article");
+		System.out.println("6.Delete an article");
+		System.out.println("*******************************************************");
+		System.out.println("7.Create a new category");
+		System.out.println("8.Display a category");
+		System.out.println("9.Update a category");
+		System.out.println("10.Delete a category");
+		System.out.println("11.Display all articles of a category");
+		System.out.println("*******************************************************");
+		System.out.println("12.Exit the application");
+		System.out.println("*******************************************************");
+
+		
 		// Creation des catégories et des articles
 		// Category smartphone = categoryRepository.save(new Category(null,
 		// "Smartphone", null));
@@ -122,9 +142,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// }
 
 		// Trouver les articles dont le nom ou la description contient "Max"
-		List<Article> articles = articleRepository.findByNameContainingOrDescriptionContaining("Max");
-		for (Article article : articles) {
-			log.info(article.toString());
-		}
+		// List<Article> articles = articleRepository.findByNameContainingOrDescriptionContaining("Max");
+		// for (Article article : articles) {
+		// 	log.info(article.toString());
+		// }
 	}
 }
