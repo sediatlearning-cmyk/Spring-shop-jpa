@@ -10,6 +10,7 @@ import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data 
 @NoArgsConstructor 
@@ -22,5 +23,6 @@ public class Category {
     private String name;
 
     @OneToMany (mappedBy = "category")
+    @ToString.Exclude
     private Collection<Article> articles;
 }
