@@ -33,6 +33,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
+		Scanner scanner = new Scanner(System.in);
+
 		System.out.println("Welcome to our item management application! ");
 		System.out.println("Really looking forward to the web layer, because...");
 		System.out.println("----------------------------------------------------");
@@ -52,6 +54,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		System.out.println("*******************************************************");
 		System.out.println("12.Exit the application");
 		System.out.println("*******************************************************");
+
+		System.out.print("Please enter your choice: ");
+		int choice = Integer.parseInt(scanner.nextLine());
 
 		
 		// Creation des catégories et des articles
