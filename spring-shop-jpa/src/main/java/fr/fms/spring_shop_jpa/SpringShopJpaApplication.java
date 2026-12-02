@@ -116,9 +116,15 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// }
 
 		// Trouver les articles dont la marque est "Samsung" et dont le prix est compris entre 0 et 120
-		List<Article> articles = articleRepository.findByBrandAndPriceBetween(SAMSUNG, 0.0, 120.0);
+		// List<Article> articles = articleRepository.findByBrandAndPriceBetween(SAMSUNG, 0.0, 120.0);
+		// for (Article article : articles) {
+		// log.info(article.toString());
+		// }
+
+		// Trouver les articles dont le nom ou la description contient "Max"
+		List<Article> articles = articleRepository.findByNameContainingOrDescriptionContaining("Max");
 		for (Article article : articles) {
-		log.info(article.toString());
+			log.info(article.toString());
 		}
 	}
 }

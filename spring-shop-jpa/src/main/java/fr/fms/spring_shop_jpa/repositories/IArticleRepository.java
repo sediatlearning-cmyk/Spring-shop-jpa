@@ -37,4 +37,6 @@ public interface IArticleRepository extends JpaRepository<Article, Long> {
      @Query ("select A from Article A where A.brand = :brand and A.price between :min and :max")
     List<Article> findByBrandAndPriceBetween(@Param("brand") String brand, @Param("min") double min, @Param("max") double max);
 
+    @Query("select A from Article A where A.name like %:keyword% or A.description like %:keyword%")
+    List<Article> findByNameContainingOrDescriptionContaining(@Param("keyword") String keyword);
 }
