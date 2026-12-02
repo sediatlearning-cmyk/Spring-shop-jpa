@@ -34,44 +34,52 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 		// Creation des catégories et des articles
-		// Category smartphone = categoryRepository.save(new Category(null, "Smartphone", null));
-		// Category tablet = categoryRepository.save(new Category(null, "Tablette", null));
-		// Category computer = categoryRepository.save(new Category(null, "computer", null));
+		// Category smartphone = categoryRepository.save(new Category(null,
+		// "Smartphone", null));
+		// Category tablet = categoryRepository.save(new Category(null, "Tablette",
+		// null));
+		// Category computer = categoryRepository.save(new Category(null, "computer",
+		// null));
 
 		// articleRepository.save(new Article(null, "S9", SAMSUNG, 250.0, smartphone));
 		// articleRepository.save(new Article(null, "S8", SAMSUNG, 250.0, smartphone));
-		// articleRepository.save(new Article(null, "GalaxyS42", SAMSUNG, 1000.0, smartphone));
-		// articleRepository.save(new Article(null, "Iphone 28,5 Perfect Pro Max Super", "Apple", 2000.0, smartphone));
-		// articleRepository.save(new Article(null, "SpaceTab", SAMSUNG, 100.0, tablet));
+		// articleRepository.save(new Article(null, "GalaxyS42", SAMSUNG, 1000.0,
+		// smartphone));
+		// articleRepository.save(new Article(null, "Iphone 28,5 Perfect Pro Max Super",
+		// "Apple", 2000.0, smartphone));
+		// articleRepository.save(new Article(null, "SpaceTab", SAMSUNG, 100.0,
+		// tablet));
 		// articleRepository.save(new Article(null, "ePad", "Apple", 99.9, tablet));
 		// articleRepository.save(new Article(null, "R510", "Asus", 2000.0, computer));
 		// articleRepository.save(new Article(null, "F2200X", "MSI", 1000.0, computer));
 
 		// Trouver un article par sa marque
 		// for (Article article : articleRepository.findByBrand(SAMSUNG)) {
-		// 	log.info(article.toString());
+		// log.info(article.toString());
 		// }
 
 		// Trouver un article par sa marque et son prix
-		// for (Article article : articleRepository.findByBrandAndPrice(SAMSUNG, 100.0)) {
-		// 	log.info(article.toString());
+		// for (Article article : articleRepository.findByBrandAndPrice(SAMSUNG, 100.0))
+		// {
+		// log.info(article.toString());
 		// }
 
-		// Trouver un article par une partie de sa marque et son prix avec une requête personnalisée
+		// Trouver un article par une partie de sa marque et son prix avec une requête
+		// personnalisée
 		// for (Article article : articleRepository.searchArticles("sung", 300.0)) {
-		// 	log.info(article.toString());
+		// log.info(article.toString());
 		// }
 
 		// Trouver tous les articles
-		//  for (Article article : articleRepository.findAll()) {
-		//  log.info(article.toString());
-		//  }
-		
+		// for (Article article : articleRepository.findAll()) {
+		// log.info(article.toString());
+		// }
+
 		// Trouver un article par son id
-		//  log.info(articleRepository.findById(1L).toString()); 
+		// log.info(articleRepository.findById(1L).toString());
 
 		// Trouver un article par son nom
-		//  log.info(articleRepository.findByName("GalaxyS42").toString()); 
+		// log.info(articleRepository.findByName("GalaxyS42").toString());
 
 		// Trouver un article par sa marque et une partie de sa description
 		// for (Article article :
@@ -87,8 +95,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// articleToUpdate.setName("Galaxy S9");
 		// articleRepository.save(articleToUpdate);
 
-		// Trier les articles par leur ID et par ordre décroissant 
-		// Si mode de tri croissant remplacer a2.getId().compareTo(a1.getId()) par a1.getId().compareTo(a2.getId())
+		// Trier les articles par leur ID et par ordre décroissant
+		// Si mode de tri croissant remplacer a2.getId().compareTo(a1.getId()) par
+		// a1.getId().compareTo(a2.getId())
 		// List<Article> articles = articleRepository.findAll();
 		// articles.sort((Article a1, Article a2) -> a2.getId().compareTo(a1.getId()));
 		// log.info(articles.toString());
@@ -98,7 +107,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		// for (Article article : articles) {
 		// log.info(article.toString());
 		// }
-		
+
+		// Trouver les articles dont le nom contient "galaxy" (insensible à la casse)
+		List<Article> articles = articleRepository.findByNameContainingIgnoreCase();
+		for (Article article : articles) {
+			log.info(article.toString());
+		}
 
 	}
 }
