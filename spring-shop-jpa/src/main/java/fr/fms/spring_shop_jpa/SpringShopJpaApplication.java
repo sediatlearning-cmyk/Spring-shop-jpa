@@ -38,9 +38,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 		System.out.println("Welcome to our item management application! ");
 		System.out.println("Really looking forward to the web layer, because...");
-		System.out.println("----------------------------------------------------");
+		System.out.println("-------------------------------------------------------");
 		System.out.println("1.Display all articles without pagination");
-		System.out.println("1.Display all articles with pagination");
+		System.out.println("2.Display all articles with pagination");
 		System.out.println("*******************************************************");
 		System.out.println("3.Create a new article");
 		System.out.println("4.Display an article");
@@ -60,7 +60,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			System.out.print("Please enter your choice: ");
 			choice = Integer.parseInt(scanner.nextLine());
 		} while (choice < 1 || choice > 12);
-
+		double articlePrice;
 		switch (choice) {
 			case 1:
 				System.out.println("Sans pagination");
