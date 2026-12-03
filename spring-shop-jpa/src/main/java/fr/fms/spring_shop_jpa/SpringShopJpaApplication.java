@@ -75,6 +75,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				}
 				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
 						articleCategory));
+				log.info("Article created successfully.");
 
 				break;
 			case 4:
