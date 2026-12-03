@@ -100,6 +100,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 7:
 				System.out.println("Create a new category");
 				System.out.println(HYPHEN);
+				log.info("Please enter the category name: ");
+				String categoryName = scanner.nextLine();
+
+				categoryRepository.save(new Category(null, categoryName, null));
 
 				break;
 			case 8:
