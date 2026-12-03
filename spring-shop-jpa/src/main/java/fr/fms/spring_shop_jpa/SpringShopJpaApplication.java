@@ -81,6 +81,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 4:
 				System.out.println("Display an article");
 				System.out.println(HYPHEN);
+				log.info("Please enter the article name: ");
 				String articleNameToFind = scanner.nextLine();
 				Article article = articleRepository.findByName(articleNameToFind);
 				if (article != null) {
