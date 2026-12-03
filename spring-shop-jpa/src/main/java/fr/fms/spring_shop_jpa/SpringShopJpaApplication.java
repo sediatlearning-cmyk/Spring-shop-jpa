@@ -97,6 +97,15 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 6:
 				System.out.println("Delete an article");
 				System.out.println(HYPHEN);
+				log.info("Please enter the article name: ");
+				articleNameToFind = scanner.nextLine();
+				article = articleRepository.findByName(articleNameToFind);
+				if (article != null) {
+					articleRepository.deleteById(article.getId());
+					log.info("Article deleted successfully.");
+				} else {
+					log.info("Article not found.");
+				}
 				break;
 			case 7:
 				System.out.println("Create a new category");
