@@ -104,6 +104,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				String categoryName = scanner.nextLine();
 
 				categoryRepository.save(new Category(null, categoryName, null));
+				log.info("Category created successfully.");
 
 				break;
 			case 8:
