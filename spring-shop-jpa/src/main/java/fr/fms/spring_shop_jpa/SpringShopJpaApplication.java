@@ -115,14 +115,20 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				System.out.println(HYPHEN);
 				log.info("Please enter the category name: ");
 				String categoryName = scanner.nextLine();
-
 				categoryRepository.save(new Category(null, categoryName, null));
 				log.info("Category created successfully.");
-
 				break;
 			case 8:
 				System.out.println("Display a category");
 				System.out.println(HYPHEN);
+				log.info("Please enter the category name: ");
+				String categoryNameToFind = scanner.nextLine();
+				Category category = categoryRepository.findByName(categoryNameToFind);
+				if (category != null) {
+					log.info(category.toString());
+				} else {
+					log.info("Category not found.");
+				}
 				break;
 			case 9:
 				System.out.println("Update a category");
