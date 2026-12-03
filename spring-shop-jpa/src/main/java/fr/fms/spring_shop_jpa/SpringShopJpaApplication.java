@@ -38,6 +38,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
+		String articleNameToFind = "";
+		Article article = null;
+		String ARTICLE_NAME_MESSAGE = "Please enter the article name: ";
 		Scanner scanner = new Scanner(System.in);
 		int choice = menu.getMenu(scanner);
 		double articlePrice;
@@ -52,7 +55,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				System.out.println("Create a new article");
 				System.out.println(HYPHEN);
 
-				log.info("Please enter the article name: ");
+				log.info(ARTICLE_NAME_MESSAGE);
 				String articleName = scanner.nextLine();
 
 				log.info("Please enter the article brand: ");
@@ -76,20 +79,19 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
 						articleCategory));
 				log.info("Article created successfully.");
-
+				choice = menu.getMenu(scanner);
 				break;
 			case 4:
 				System.out.println("Display an article");
 				System.out.println(HYPHEN);
-				log.info("Please enter the article name: ");
-				String articleNameToFind = scanner.nextLine();
-				Article article = articleRepository.findByName(articleNameToFind);
+				log.info(ARTICLE_NAME_MESSAGE);
+				articleNameToFind = scanner.nextLine();
+				article = articleRepository.findByName(articleNameToFind);
 				if (article != null) {
 					log.info(article.toString());
 				} else {
 					log.info("Article not found.");
 				}
-
 				break;
 			case 5:
 				System.out.println("Update an article");
@@ -98,7 +100,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 6:
 				System.out.println("Delete an article");
 				System.out.println(HYPHEN);
-				log.info("Please enter the article name: ");
+				log.info(ARTICLE_NAME_MESSAGE);
 				articleNameToFind = scanner.nextLine();
 				article = articleRepository.findByName(articleNameToFind);
 				if (article != null) {
