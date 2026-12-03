@@ -18,7 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 public class SpringShopJpaApplication implements CommandLineRunner {
 
 	private static final String SAMSUNG = "Samsung";
-
+	private static final String HYPHEN = "-------------------------------------------------------";
 	private final IArticleRepository articleRepository;
 	private final ICategoryRepository categoryRepository;
 	private final Menu menu;
@@ -49,7 +49,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				break;
 			case 3:
 				System.out.println("Create a new article");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 
 				log.info("Please enter the article name: ");
 				String articleName = scanner.nextLine();
@@ -74,37 +74,37 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				break;
 			case 4:
 				System.out.println("Display an article");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 
 				break;
 			case 5:
 				System.out.println("Update an article");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 6:
 				System.out.println("Delete an article");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 7:
 				System.out.println("Create a new category");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 
 				break;
 			case 8:
 				System.out.println("Display a category");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 9:
 				System.out.println("Update a category");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 10:
 				System.out.println("Delete a category");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 11:
 				System.out.println("Display all articles of a category");
-				System.out.println("-------------------------------------------------------");
+				System.out.println(HYPHEN);
 				break;
 			case 12:
 				System.out.println("Exiting the application...");
