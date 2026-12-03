@@ -8,6 +8,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import fr.fms.spring_shop_jpa.entities.Article;
+import fr.fms.spring_shop_jpa.entities.Category;
 import fr.fms.spring_shop_jpa.repositories.IArticleRepository;
 import fr.fms.spring_shop_jpa.repositories.ICategoryRepository;
 import fr.fms.spring_shop_jpa.utils.Menu;
@@ -67,9 +68,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					df.format(articlePrice);
 				} while (articlePrice < 0);
 				log.info("Please enter the article category: ");
-				String articleCategory = scanner.nextLine();
+				String articleCategoryName = scanner.nextLine();
+				Category articleCategory = categoryRepository.findByName(articleCategoryName);
+				if (articleCategory == null) {
+					articleCategory = categoryRepository.save(new Category(null, articleCategoryName, null));
+				}
 				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
-						new Category(null, articleCategory, null)));
+						articleCategory));
 
 				break;
 			case 4:
