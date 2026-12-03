@@ -8,9 +8,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import fr.fms.spring_shop_jpa.entities.Article;
-import fr.fms.spring_shop_jpa.entities.Category;
 import fr.fms.spring_shop_jpa.repositories.IArticleRepository;
 import fr.fms.spring_shop_jpa.repositories.ICategoryRepository;
+import fr.fms.spring_shop_jpa.utils.Menu;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -21,10 +21,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 	private final IArticleRepository articleRepository;
 	private final ICategoryRepository categoryRepository;
+	private final Menu menu;
 
-	public SpringShopJpaApplication(IArticleRepository articleRepository, ICategoryRepository categoryRepository) {
+	public SpringShopJpaApplication(IArticleRepository articleRepository, ICategoryRepository categoryRepository,
+			Menu menu) {
 		this.articleRepository = articleRepository;
 		this.categoryRepository = categoryRepository;
+		this.menu = menu;
 	}
 
 	public static void main(String[] args) {
@@ -35,32 +38,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 		Scanner scanner = new Scanner(System.in);
-		int choice = 0;
-
-		System.out.println("Welcome to our item management application! ");
-		System.out.println("Really looking forward to the web layer, because...");
-		System.out.println("-------------------------------------------------------");
-		System.out.println("1.Display all articles without pagination");
-		System.out.println("2.Display all articles with pagination");
-		System.out.println("*******************************************************");
-		System.out.println("3.Create a new article");
-		System.out.println("4.Display an article");
-		System.out.println("5.Update an article");
-		System.out.println("6.Delete an article");
-		System.out.println("*******************************************************");
-		System.out.println("7.Create a new category");
-		System.out.println("8.Display a category");
-		System.out.println("9.Update a category");
-		System.out.println("10.Delete a category");
-		System.out.println("11.Display all articles of a category");
-		System.out.println("*******************************************************");
-		System.out.println("12.Exit the application");
-		System.out.println("*******************************************************");
-
-		do {
-			log.info("Please enter your choice: ");
-			choice = Integer.parseInt(scanner.nextLine());
-		} while (choice < 1 || choice > 12);
+		int choice = menu.getMenu(scanner);
 		double articlePrice;
 		switch (choice) {
 			case 1:
@@ -88,10 +66,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					DecimalFormat df = new DecimalFormat("0.00");
 					df.format(articlePrice);
 				} while (articlePrice < 0);
-
 				log.info("Please enter the article category: ");
 				String articleCategory = scanner.nextLine();
-
 				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
 						new Category(null, articleCategory, null)));
 
@@ -99,6 +75,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 4:
 				System.out.println("Display an article");
 				System.out.println("-------------------------------------------------------");
+
 				break;
 			case 5:
 				System.out.println("Update an article");
@@ -111,6 +88,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			case 7:
 				System.out.println("Create a new category");
 				System.out.println("-------------------------------------------------------");
+
 				break;
 			case 8:
 				System.out.println("Display a category");
