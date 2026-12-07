@@ -185,6 +185,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					Category category = categoryRepository.findByName(categoryNameToFind);
 					if (category != null) {
 						log.info(category.toString());
+						log.info("Category displayed successfully.");
 					} else {
 						log.info("Category not found.");
 					}
