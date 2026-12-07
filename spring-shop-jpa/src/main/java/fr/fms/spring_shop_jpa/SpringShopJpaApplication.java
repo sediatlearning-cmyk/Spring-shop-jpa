@@ -92,6 +92,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					System.out.println(HYPHEN);
 					log.info(ARTICLE_NAME_MESSAGE);
 					articleNameToFind = scanner.nextLine();
+
 					article = articleRepository.findByName(articleNameToFind);
 					if (article != null) {
 						log.info(article.toString());
@@ -106,7 +107,39 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					System.out.println("Please enter the article name to update: ");
 					articleNameToFind = scanner.nextLine();
 					article = articleRepository.findByName(articleNameToFind);
-
+					System.out.println("Which field would you like to change?");
+					System.out.println("1. Name");
+					System.out.println("2. Brand");
+					System.out.println("3. Description");
+					System.out.println("4. Price");					
+					int fieldChoice = Integer.parseInt(scanner.nextLine());
+					
+					if (article != null) {
+						switch (fieldChoice) {
+							case 1:
+								System.out.println("Enter the new name: ");
+								String newName = scanner.nextLine();
+								article.setName(newName);
+								break;
+							case 2:
+								System.out.println("Enter the new brand: ");
+								String newBrand = scanner.nextLine();
+								article.setBrand(newBrand);
+								break;
+							case 3:
+								System.out.println("Enter the new description: ");
+								String newDescription = scanner.nextLine();
+								article.setDescription(newDescription);
+								break;
+							case 4:
+								System.out.println("Enter the new price: ");
+								double newPrice = Double.parseDouble(scanner.nextLine());
+								article.setPrice(newPrice);
+								break;
+							default:
+								log.info("Invalid choice. No changes made.");
+						}
+					}
 					if (article != null) {
 					Optional<Article> articleToUpdate = articleRepository.findById(article.getId());
 					articleToUpdate.get().setName(article.getName());
