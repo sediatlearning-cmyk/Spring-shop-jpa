@@ -51,9 +51,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				case 1:
 					System.out.println("Sans pagination");
 					break;
+
 				case 2:
 					System.out.println("Avec pagination");
 					break;
+
 				case 3:
 					System.out.println("Create a new article");
 					System.out.println(HYPHEN);
@@ -97,11 +99,27 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 						log.info("Article not found.");
 					}
 					break;
-				case 5:
 
+				case 5:
 					System.out.println("Update an article");
 					System.out.println(HYPHEN);
+					System.out.println("Please enter the article name to update: ");
+					articleNameToFind = scanner.nextLine();
+					article = articleRepository.findByName(articleNameToFind);
+
+					if (article != null) {
+					Optional<Article> articleToUpdate = articleRepository.findById(article.getId());
+					articleToUpdate.get().setName(article.getName());
+					articleToUpdate.get().setBrand(article.getBrand());
+					articleToUpdate.get().setDescription(article.getDescription());
+					articleToUpdate.get().setPrice(article.getPrice());
+					articleRepository.save(articleToUpdate.get());
+					log.info("Article updated successfully.");
+					} else {
+						log.info("Article not found.");
+					}
 					break;
+
 				case 6:
 					System.out.println("Delete an article");
 					System.out.println(HYPHEN);
@@ -115,6 +133,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 						log.info("Article not found.");
 					}
 					break;
+
 				case 7:
 					System.out.println("Create a new category");
 					System.out.println(HYPHEN);
@@ -123,6 +142,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					categoryRepository.save(new Category(null, categoryName, null));
 					log.info("Category created successfully.");
 					break;
+
 				case 8:
 					System.out.println("Display a category");
 					System.out.println(HYPHEN);
@@ -135,10 +155,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 						log.info("Category not found.");
 					}
 					break;
+
 				case 9:
 					System.out.println("Update a category");
 					System.out.println(HYPHEN);
 					break;
+
 				case 10:
 					System.out.println("Delete a category");
 					System.out.println(HYPHEN);
@@ -151,8 +173,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					} else {
 						log.info("Category not found.");
 					}
-
 					break;
+
 				case 11:
 					System.out.println("Display all articles of a category");
 					System.out.println(HYPHEN);
@@ -160,8 +182,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					for ( Category cat : categories) {
 						log.info(cat.toString());
 					}
-
 					break;
+
 				case 12:
 					System.out.println("Exiting the application...");
 					break;
@@ -170,6 +192,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					log.info("Invalid choice. Please try again.");
 			}
 		} while (choice != 12);
+
+
 		// Creation des catégories et des articles
 		// Category smartphone = categoryRepository.save(new Category(null,
 		// "Smartphone", null));
