@@ -224,6 +224,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				default:
 					log.info("Invalid choice. Please try again.");
 			}
+			choice = menu.getMenu(scanner);
 		} while (choice != 12);
 
 
