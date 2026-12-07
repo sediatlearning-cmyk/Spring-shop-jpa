@@ -42,6 +42,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		String articleNameToFind = "";
 		Article article = null;
 		String ARTICLE_NAME_MESSAGE = "Please enter the article name: ";
+		String CATEGORY_NAME_MESSAGE = "Please enter the category name: ";
 		Scanner scanner = new Scanner(System.in);
 		int choice = menu.getMenu(scanner);
 		double articlePrice;
@@ -141,6 +142,16 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				case 10:
 					System.out.println("Delete a category");
 					System.out.println(HYPHEN);
+					log.info(CATEGORY_NAME_MESSAGE);
+					categoryNameToFind = scanner.nextLine();
+					category = categoryRepository.findByName(categoryNameToFind);
+					if (category != null) {
+						categoryRepository.deleteById(category.getId());
+						log.info("Category deleted successfully.");
+					} else {
+						log.info("Category not found.");
+					}
+
 					break;
 				case 11:
 					System.out.println("Display all articles of a category");
