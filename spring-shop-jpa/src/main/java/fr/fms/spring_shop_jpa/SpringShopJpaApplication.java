@@ -49,7 +49,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		do {
 			switch (choice) {
 				case 1:
-					System.out.println("Sans pagination");
+					System.out.println(" Affichage sans pagination");
+
 					break;
 
 				case 2:
