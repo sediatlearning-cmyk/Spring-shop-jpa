@@ -14,6 +14,7 @@ import fr.fms.spring_shop_jpa.repositories.ICategoryRepository;
 import fr.fms.spring_shop_jpa.utils.Menu;
 import lombok.extern.slf4j.Slf4j;
 
+
 @Slf4j
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
@@ -44,110 +45,115 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		Scanner scanner = new Scanner(System.in);
 		int choice = menu.getMenu(scanner);
 		double articlePrice;
-		switch (choice) {
-			case 1:
-				System.out.println("Sans pagination");
-				break;
-			case 2:
-				System.out.println("Avec pagination");
-				break;
-			case 3:
-				System.out.println("Create a new article");
-				System.out.println(HYPHEN);
+		do {
+			switch (choice) {
+				case 1:
+					System.out.println("Sans pagination");
+					break;
+				case 2:
+					System.out.println("Avec pagination");
+					break;
+				case 3:
+					System.out.println("Create a new article");
+					System.out.println(HYPHEN);
 
-				log.info(ARTICLE_NAME_MESSAGE);
-				String articleName = scanner.nextLine();
+					log.info(ARTICLE_NAME_MESSAGE);
+					String articleName = scanner.nextLine();
 
-				log.info("Please enter the article brand: ");
-				String articleBrand = scanner.nextLine();
+					log.info("Please enter the article brand: ");
+					String articleBrand = scanner.nextLine();
 
-				log.info("Please enter the article description: ");
-				String articleDescription = scanner.nextLine();
+					log.info("Please enter the article description: ");
+					String articleDescription = scanner.nextLine();
 
-				do {
-					log.info("Please enter the article price: (example: 99.99) ");
-					articlePrice = Double.parseDouble(scanner.nextLine());
-					DecimalFormat df = new DecimalFormat("0.00");
-					df.format(articlePrice);
-				} while (articlePrice < 0);
-				log.info("Please enter the article category: ");
-				String articleCategoryName = scanner.nextLine();
-				Category articleCategory = categoryRepository.findByName(articleCategoryName);
-				if (articleCategory == null) {
-					articleCategory = categoryRepository.save(new Category(null, articleCategoryName, null));
-				}
-				articleRepository.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
-						articleCategory));
-				log.info("Article created successfully.");
-				choice = menu.getMenu(scanner);
-				break;
-			case 4:
-				System.out.println("Display an article");
-				System.out.println(HYPHEN);
-				log.info(ARTICLE_NAME_MESSAGE);
-				articleNameToFind = scanner.nextLine();
-				article = articleRepository.findByName(articleNameToFind);
-				if (article != null) {
-					log.info(article.toString());
-				} else {
-					log.info("Article not found.");
-				}
-				break;
-			case 5:
-				System.out.println("Update an article");
-				System.out.println(HYPHEN);
-				break;
-			case 6:
-				System.out.println("Delete an article");
-				System.out.println(HYPHEN);
-				log.info(ARTICLE_NAME_MESSAGE);
-				articleNameToFind = scanner.nextLine();
-				article = articleRepository.findByName(articleNameToFind);
-				if (article != null) {
-					articleRepository.deleteById(article.getId());
-					log.info("Article deleted successfully.");
-				} else {
-					log.info("Article not found.");
-				}
-				break;
-			case 7:
-				System.out.println("Create a new category");
-				System.out.println(HYPHEN);
-				log.info("Please enter the category name: ");
-				String categoryName = scanner.nextLine();
-				categoryRepository.save(new Category(null, categoryName, null));
-				log.info("Category created successfully.");
-				break;
-			case 8:
-				System.out.println("Display a category");
-				System.out.println(HYPHEN);
-				log.info("Please enter the category name: ");
-				String categoryNameToFind = scanner.nextLine();
-				Category category = categoryRepository.findByName(categoryNameToFind);
-				if (category != null) {
-					log.info(category.toString());
-				} else {
-					log.info("Category not found.");
-				}
-				break;
-			case 9:
-				System.out.println("Update a category");
-				System.out.println(HYPHEN);
-				break;
-			case 10:
-				System.out.println("Delete a category");
-				System.out.println(HYPHEN);
-				break;
-			case 11:
-				System.out.println("Display all articles of a category");
-				System.out.println(HYPHEN);
-				break;
-			case 12:
-				System.out.println("Exiting the application...");
-				break;
-			default:
-				log.info("Invalid choice. Please try again.");
-		}
+					do {
+						log.info("Please enter the article price: (example: 99.99) ");
+						articlePrice = Double.parseDouble(scanner.nextLine());
+						DecimalFormat df = new DecimalFormat("0.00");
+						df.format(articlePrice);
+					} while (articlePrice < 0);
+					log.info("Please enter the article category: ");
+					String articleCategoryName = scanner.nextLine();
+					Category articleCategory = categoryRepository.findByName(articleCategoryName);
+					if (articleCategory == null) {
+						articleCategory = categoryRepository.save(new Category(null, articleCategoryName, null));
+					}
+					articleRepository
+							.save(new Article(null, articleName, articleBrand, articleDescription, articlePrice,
+									articleCategory));
+					log.info("Article created successfully.");
+					break;
+				case 4:
+
+					System.out.println("Display an article");
+					System.out.println(HYPHEN);
+					log.info(ARTICLE_NAME_MESSAGE);
+					articleNameToFind = scanner.nextLine();
+					article = articleRepository.findByName(articleNameToFind);
+					if (article != null) {
+						log.info(article.toString());
+					} else {
+						log.info("Article not found.");
+					}
+					break;
+				case 5:
+
+					System.out.println("Update an article");
+					System.out.println(HYPHEN);
+					break;
+				case 6:
+					System.out.println("Delete an article");
+					System.out.println(HYPHEN);
+					log.info(ARTICLE_NAME_MESSAGE);
+					articleNameToFind = scanner.nextLine();
+					article = articleRepository.findByName(articleNameToFind);
+					if (article != null) {
+						articleRepository.deleteById(article.getId());
+						log.info("Article deleted successfully.");
+					} else {
+						log.info("Article not found.");
+					}
+					break;
+				case 7:
+					System.out.println("Create a new category");
+					System.out.println(HYPHEN);
+					log.info(CATEGORY_NAME_MESSAGE);
+					String categoryName = scanner.nextLine();
+					categoryRepository.save(new Category(null, categoryName, null));
+					log.info("Category created successfully.");
+					break;
+				case 8:
+					System.out.println("Display a category");
+					System.out.println(HYPHEN);
+					log.info(CATEGORY_NAME_MESSAGE);
+					String categoryNameToFind = scanner.nextLine();
+					Category category = categoryRepository.findByName(categoryNameToFind);
+					if (category != null) {
+						log.info(category.toString());
+					} else {
+						log.info("Category not found.");
+					}
+					break;
+				case 9:
+					System.out.println("Update a category");
+					System.out.println(HYPHEN);
+					break;
+				case 10:
+					System.out.println("Delete a category");
+					System.out.println(HYPHEN);
+					break;
+				case 11:
+					System.out.println("Display all articles of a category");
+					System.out.println(HYPHEN);
+					break;
+				case 12:
+					System.out.println("Exiting the application...");
+					break;
+
+				default:
+					log.info("Invalid choice. Please try again.");
+			}
+		} while (choice != 12);
 		// Creation des catégories et des articles
 		// Category smartphone = categoryRepository.save(new Category(null,
 		// "Smartphone", null));
