@@ -232,9 +232,6 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				case 12:
 					System.out.println("Exiting the application...");
 					break;
-
-				default:
-					log.info("Invalid choice. Please try again.");
 			}
 			choice = menu.getMenu(scanner);
 		} while (choice != 12);
