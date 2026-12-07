@@ -54,7 +54,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 					break;
 
 				case 2:
-					System.out.println("Avec pagination");
+					System.out.println("Affichage avec pagination");
 					break;
 
 				case 3:
