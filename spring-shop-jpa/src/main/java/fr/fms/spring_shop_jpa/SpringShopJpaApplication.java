@@ -156,6 +156,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 				case 11:
 					System.out.println("Display all articles of a category");
 					System.out.println(HYPHEN);
+					List<Category> categories = categoryRepository.findAll();
+					for ( Category cat : categories) {
+						log.info(cat.toString());
+					}
+
 					break;
 				case 12:
 					System.out.println("Exiting the application...");
